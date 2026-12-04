@@ -15,7 +15,7 @@ USERADD_PACKAGES = "${@elettra_useradd_packages(d)}"
 # files before ${PN} takes the directory and the remaining ones.
 PACKAGES =+ "${PN}-development"
 
-GROUPADD_PARAM:${PN} = "-g 9000 oncall; -g 10000 controls; -g 10100 diagnostics; \
+GROUPADD_PARAM:${PN} = "-g 90000 ai; -g 9000 oncall; -g 10000 controls; -g 10100 diagnostics; \
     -g 10200 physics; -g 10300 operators; -g 10400 experiments;"
 
 def elettra_registry(d):

@@ -1,0 +1,2 @@
+useradd: --uid 90002 --groups ai,controls,dialout,video --no-create-home --home-dir /home/giulio.gaio.ai --shell /bin/bash
+
