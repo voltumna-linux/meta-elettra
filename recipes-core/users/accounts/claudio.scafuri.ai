@@ -1,0 +1,2 @@
+useradd: --uid 90003 --groups ai,controls,dialout,video --no-create-home --home-dir /home/claudio.scafuri.ai --shell /bin/bash
+
