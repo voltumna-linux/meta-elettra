@@ -2,7 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-SRC_URI:append = "file://tangorc.service \
+SRC_URI:append = " file://tangorc.service \
 		file://tangorc.sh \
 		"
 
