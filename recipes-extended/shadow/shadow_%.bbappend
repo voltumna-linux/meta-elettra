@@ -7,4 +7,13 @@ do_install:append:class-target() {
 	else
 		printf 'GID_MAX\t\t\t99999\n' >> ${D}${sysconfdir}/login.defs
 	fi
+
+	# Relax umask from 022 to 002 (useradd/newusers home modes, pam_umask).
+	# The [0-9] anchor keeps the explanatory "# UMASK is also used by ..."
+	# comment lines out of the match.
+	if grep -q '^[#[:space:]]*UMASK[[:space:]][[:space:]]*[0-9]' ${D}${sysconfdir}/login.defs; then
+		sed -i 's/^[#[:space:]]*UMASK[[:space:]][[:space:]]*[0-9].*/UMASK\t\t\t002/' ${D}${sysconfdir}/login.defs
+	else
+		printf 'UMASK\t\t\t002\n' >> ${D}${sysconfdir}/login.defs
+	fi
 }
